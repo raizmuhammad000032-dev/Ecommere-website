@@ -1,0 +1,45 @@
+@extends('admin.master')
+@section('content')
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Dashboard</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">About description</a></li>
+                <li class="breadcrumb-item active">create</li>
+            </ol>
+        </nav>
+    </div><!-- End Page Title -->
+    <section class="section dashboard">
+        <div class="row">
+            <!-- Left side columns -->
+            <div class="col-lg-12">
+                <div class="row">
+
+                   <div class="card">
+                    <div class="card-body py-3">
+                        <form action="{{url('admin/ourservices/update',$ours->id)}}" method="post" >
+                            @csrf
+                            <div class="form-group">
+                                <label>Title:</label>
+                                <input type="text" class="form-control" name="title" value="{{$ours->title}}">
+                            </div>
+                        
+                            <div class="form-group">
+                                <label >description:</label>
+                                <textarea type="text" class="form-control" name="description" placeholder="Enter description" 
+                                value="{{$ours->description}}">{{$ours->description}}</textarea>
+                            </div>
+                           
+                            <button type="submit" class="btn btn-primary mt-3">Submit</button>
+                        </form>
+                    </div>
+                   </div>
+
+                </div>
+            </div>
+            <!-- End Left side columns -->
+        </div>
+    </section>
+</main><!-- End #main -->
+@endsection
